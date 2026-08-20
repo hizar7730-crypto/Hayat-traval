@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Visa Assistance — Hayat Travel Agency</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/3d-style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+
+  <!-- TOP UTILITY BAR -->
+  <div class="top-bar">
+    <div class="container top-bar-container">
+      <div class="top-bar-left">
+        <a href="tel:+923001234567" class="top-item"><i class="fa-solid fa-phone"></i> <span>+92 300 1234567</span></a>
+        <a href="mailto:info@hayattravel.pk" class="top-item"><i class="fa-solid fa-envelope"></i> <span>info@hayattravel.pk</span></a>
+        <span class="top-item top-location"><i class="fa-solid fa-location-dot"></i> <span>Gulberg III, Lahore</span></span>
+      </div>
+      <div class="top-bar-right">
+        <div class="top-select-wrapper">
+          <i class="fa-solid fa-globe"></i>
+          <select id="lang-select" class="select-pill">
+            <option value="en">English</option>
+            <option value="ur">اردو</option>
+          </select>
+        </div>
+        <div class="top-select-wrapper">
+          <i class="fa-solid fa-coins"></i>
+          <select id="currency-select" class="select-pill">
+            <option value="PKR">PKR</option>
+            <option value="USD">USD</option>
+            <option value="AED">AED</option>
+            <option value="SAR">SAR</option>
+          </select>
+        </div>
+        <button id="theme-toggle-btn" class="theme-toggle-btn" title="Toggle Light/Dark Theme">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+        <a href="dashboard.html" class="portal-link"><i class="fa-solid fa-user-gear"></i> <span>Portal</span></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- STICKY NAVBAR -->
+  <header class="header scrolled">
+    <div class="container">
+      <nav class="navbar">
+        <a href="index.html" class="logo">
+          <div class="logo-badge">
+            <i class="fa-solid fa-compass"></i>
+          </div>
+          <div class="logo-text">
+            HAYAT <span class="logo-gold">TRAVEL</span>
+            <span class="logo-sub">LUXURY & PILGRIMAGE</span>
+          </div>
+        </a>
+
+        <ul class="nav-menu">
+          <li><a href="index.html" class="nav-link" data-i18n="navHome">Home</a></li>
+          <li><a href="about.html" class="nav-link" data-i18n="navAbout">About</a></li>
+          <li><a href="destinations.html" class="nav-link" data-i18n="navDestinations">Destinations</a></li>
+          <li><a href="packages.html" class="nav-link" data-i18n="navPackages">Packages</a></li>
+          
+          <li class="nav-item-dropdown">
+            <a href="services.html" class="nav-link dropdown-toggle active" data-i18n="navServices">
+              Services <i class="fa-solid fa-chevron-down drop-arrow"></i>
+            </a>
+            <ul class="dropdown-menu">
+              <li><a href="services.html"><i class="fa-solid fa-concierge-bell"></i> All Services</a></li>
+              <li><a href="visa.html" class="active"><i class="fa-solid fa-passport"></i> Visa Assistance</a></li>
+              <li><a href="destinations.html"><i class="fa-solid fa-plane-departure"></i> Custom Tours</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item-dropdown">
+            <a href="umrah.html" class="nav-link dropdown-toggle">
+              Pilgrimage <span class="badge-holy">Holy</span> <i class="fa-solid fa-chevron-down drop-arrow"></i>
+            </a>
+            <ul class="dropdown-menu">
+              <li><a href="umrah.html" data-i18n="navUmrah"><i class="fa-solid fa-kaaba"></i> Umrah Packages</a></li>
+              <li><a href="hajj.html" data-i18n="navHajj"><i class="fa-solid fa-mosque"></i> Hajj Packages</a></li>
+            </ul>
+          </li>
+
+          <li><a href="gallery.html" class="nav-link" data-i18n="navGallery">Gallery</a></li>
+          <li><a href="contact.html" class="nav-link" data-i18n="navContact">Contact</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <button class="btn btn-sm btn-gold btn-header-cta" onclick="openBookingModal('Visa Application Inquiry')">
+            <i class="fa-solid fa-passport"></i> <span data-i18n="navBookNow">Apply Visa</span>
+          </button>
+          <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- PAGE HEADER -->
+  <div class="hero-threed-wrapper" style="background: linear-gradient(rgba(4, 31, 30, 0.70), rgba(4, 31, 30, 0.85)), url('https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?q=80&w=1920&auto=format&fit=crop') center/cover; padding: 120px 0 60px 0; text-align: center; color: #ffffff;">
+    <div class="container" style="position: relative; z-index: 2;">
+      <h1 style="font-size: 2.8rem; font-weight: 800;">Fast-Track Visa Consultancy</h1>
+      <p style="color: var(--gold-primary); font-weight: 600; font-size: 1.1rem; margin-top: 0.5rem;">Fast E-Visa & Sticker Visa Filing Services</p>
+    </div>
+  </div>
+
+  <section class="section-padding">
+    <div class="container">
+      <div class="services-grid">
+        <div class="service-card has-photo tilt-card-3d">
+          <div class="service-img-box">
+            <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?q=80&w=800&auto=format&fit=crop" alt="UAE Dubai Visa" loading="lazy">
+            <span class="service-badge-3d"><i class="fa-solid fa-bolt"></i> 24-48 Hours</span>
+          </div>
+          <div class="service-card-body">
+            <h3 class="service-title">🇦🇪 UAE / Dubai Tourist Visa</h3>
+            <p class="service-desc"><strong>Type:</strong> 30 Days & 60 Days E-Visa<br><strong>Processing:</strong> 24-48 Hours<br><strong>Docs:</strong> Passport Copy, CNIC, Photo</p>
+            <button class="btn btn-sm btn-gold btn-3d" style="margin-top: 1rem;" onclick="openVisaModal('UAE Dubai')">Apply Now</button>
+          </div>
+        </div>
+
+        <div class="service-card has-photo tilt-card-3d">
+          <div class="service-img-box">
+            <img src="https://images.unsplash.com/photo-1565552645632-d725f8bfc19a?q=80&w=800&auto=format&fit=crop" alt="Saudi Visa" loading="lazy">
+            <span class="service-badge-3d"><i class="fa-solid fa-kaaba"></i> 1-Year Multiple</span>
+          </div>
+          <div class="service-card-body">
+            <h3 class="service-title">🇸🇦 Saudi Arabia E-Visa</h3>
+            <p class="service-desc"><strong>Type:</strong> 1-Year Multiple Entry<br><strong>Processing:</strong> 24 Hours<br><strong>Docs:</strong> Valid Passport & Photo</p>
+            <button class="btn btn-sm btn-gold btn-3d" style="margin-top: 1rem;" onclick="openVisaModal('Saudi Arabia')">Apply Now</button>
+          </div>
+        </div>
+
+        <div class="service-card has-photo tilt-card-3d">
+          <div class="service-img-box">
+            <img src="https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?q=80&w=800&auto=format&fit=crop" alt="Turkey Visa" loading="lazy">
+            <span class="service-badge-3d"><i class="fa-solid fa-landmark"></i> Sticker & E-Visa</span>
+          </div>
+          <div class="service-card-body">
+            <h3 class="service-title">🇹🇷 Turkey Sticker Visa</h3>
+            <p class="service-desc"><strong>Type:</strong> Sticker Visit Visa<br><strong>Processing:</strong> 10-15 Working Days<br><strong>Docs:</strong> Bank Statement, FRC, Job Letter</p>
+            <button class="btn btn-sm btn-gold btn-3d" style="margin-top: 1rem;" onclick="openVisaModal('Turkey')">Apply Now</button>
+          </div>
+        </div>
+
+        <div class="service-card has-photo tilt-card-3d">
+          <div class="service-img-box">
+            <img src="https://images.unsplash.com/photo-1596422846543-75c6fc197f07?q=80&w=800&auto=format&fit=crop" alt="Malaysia Visa" loading="lazy">
+            <span class="service-badge-3d"><i class="fa-solid fa-plane"></i> 30 Days Single</span>
+          </div>
+          <div class="service-card-body">
+            <h3 class="service-title">🇲🇾 Malaysia E-Visa</h3>
+            <p class="service-desc"><strong>Type:</strong> 30 Days Single Entry<br><strong>Processing:</strong> 3-5 Working Days<br><strong>Docs:</strong> Passport & Ticket Proof</p>
+            <button class="btn btn-sm btn-gold btn-3d" style="margin-top: 1rem;" onclick="openVisaModal('Malaysia')">Apply Now</button>
+          </div>
+        </div>
+
+        <div class="service-card has-photo tilt-card-3d">
+          <div class="service-img-box">
+            <img src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?q=80&w=800&auto=format&fit=crop" alt="UK Visa" loading="lazy">
+            <span class="service-badge-3d"><i class="fa-solid fa-building-columns"></i> 6 Months Multiple</span>
+          </div>
+          <div class="service-card-body">
+            <h3 class="service-title">🇬🇧 UK Standard Visit Visa</h3>
+            <p class="service-desc"><strong>Type:</strong> 6 Months Multiple Entry<br><strong>Processing:</strong> 3-6 Weeks<br><strong>Docs:</strong> Financial File & Cover Letter</p>
+            <button class="btn btn-sm btn-gold btn-3d" style="margin-top: 1rem;" onclick="openVisaModal('UK')">Apply Now</button>
+          </div>
+        </div>
+
+        <div class="service-card has-photo tilt-card-3d">
+          <div class="service-img-box">
+            <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?q=80&w=800&auto=format&fit=crop" alt="Schengen Visa" loading="lazy">
+            <span class="service-badge-3d"><i class="fa-solid fa-earth-europe"></i> Schengen (EU)</span>
+          </div>
+          <div class="service-card-body">
+            <h3 class="service-title">🇪🇺 Schengen Visa (EU)</h3>
+            <p class="service-desc"><strong>Type:</strong> Short Stay Tourist Visa<br><strong>Processing:</strong> 15-20 Days<br><strong>Docs:</strong> Travel Insurance & Hotel Booking</p>
+            <button class="btn btn-sm btn-gold btn-3d" style="margin-top: 1rem;" onclick="openVisaModal('Schengen')">Apply Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container"><div class="footer-bottom" style="border-top: none; padding-top: 0;">© 2026 Hayat Travel Agency. All Rights Reserved.</div></div>
+  </footer>
+
+  <script src="js/translations.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/booking.js"></script>
+  <script src="js/threed-scene.js"></script>
+</body>
+</html>

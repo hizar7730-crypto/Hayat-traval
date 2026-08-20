@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hayat Travel Agency — Your Journey, Our Responsibility</title>
+  <meta name="description" content="Hayat Travel Agency is Pakistan's premier travel agency offering luxury tour packages, Umrah, Hajj, visa assistance, flight bookings, and customized global holidays.">
+  <meta name="keywords" content="Hayat Travel Agency, Umrah Packages Pakistan, Hajj Packages, Dubai Tour, Turkey Visa, Flight Booking Lahore, Luxury Travel Pakistan">
+  
+  <!-- Open Graph / Social Media -->
+  <meta property="og:title" content="Hayat Travel Agency — Your Journey, Our Responsibility">
+  <meta property="og:description" content="Book luxury holiday packages, Umrah, Hajj, flights, and visas with Pakistan's most trusted travel agency.">
+  <meta property="og:type" content="website">
+  
+  <!-- Font Awesome Icons CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/3d-style.css">
+
+  <!-- Three.js 3D Library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <!-- LocalBusiness Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TravelAgency",
+    "name": "Hayat Travel Agency",
+    "image": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e",
+    "telephone": "+92-300-1234567",
+    "email": "info@hayattravel.pk",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Main Boulevard, Gulberg III",
+      "addressLocality": "Lahore",
+      "addressRegion": "Punjab",
+      "addressCountry": "PK"
+    },
+    "openingHours": "Mo-Sa 09:00-20:00"
+  }
+  </script>
+</head>
+<body>
+
+  <!-- LOADING SCREEN -->
+  <div id="loading-screen">
+    <div class="loader-logo">HAYAT <span>TRAVEL</span></div>
+    <div class="loader-spinner"></div>
+  </div>
+
+  <!-- TOP UTILITY BAR -->
+  <div class="top-bar">
+    <div class="container top-bar-container">
+      <div class="top-bar-left">
+        <a href="tel:+923001234567" class="top-item"><i class="fa-solid fa-phone"></i> <span>+92 300 1234567</span></a>
+        <a href="mailto:info@hayattravel.pk" class="top-item"><i class="fa-solid fa-envelope"></i> <span>info@hayattravel.pk</span></a>
+        <span class="top-item top-location"><i class="fa-solid fa-location-dot"></i> <span>Gulberg III, Lahore</span></span>
+      </div>
+      <div class="top-bar-right">
+        <!-- Language Switcher -->
+        <div class="top-select-wrapper">
+          <i class="fa-solid fa-globe"></i>
+          <select id="lang-select" class="select-pill">
+            <option value="en">English</option>
+            <option value="ur">اردو</option>
+          </select>
+        </div>
+
+        <!-- Currency Switcher -->
+        <div class="top-select-wrapper">
+          <i class="fa-solid fa-coins"></i>
+          <select id="currency-select" class="select-pill">
+            <option value="PKR">PKR</option>
+            <option value="USD">USD</option>
+            <option value="AED">AED</option>
+            <option value="SAR">SAR</option>
+          </select>
+        </div>
+
+        <!-- Dark Mode Toggle -->
+        <button id="theme-toggle-btn" class="theme-toggle-btn" title="Toggle Light/Dark Theme">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+
+        <!-- Portal Link -->
+        <a href="dashboard.html" class="portal-link"><i class="fa-solid fa-user-gear"></i> <span>Portal</span></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- STICKY NAVBAR -->
+  <header class="header">
+    <div class="container">
+      <nav class="navbar">
+        <a href="index.html" class="logo">
+          <div class="logo-badge">
+            <i class="fa-solid fa-compass"></i>
+          </div>
+          <div class="logo-text">
+            HAYAT <span class="logo-gold">TRAVEL</span>
+            <span class="logo-sub">LUXURY & PILGRIMAGE</span>
+          </div>
+        </a>
+
+        <ul class="nav-menu">
+          <li><a href="index.html" class="nav-link active" data-i18n="navHome">Home</a></li>
+          <li><a href="about.html" class="nav-link" data-i18n="navAbout">About</a></li>
+          <li><a href="destinations.html" class="nav-link" data-i18n="navDestinations">Destinations</a></li>
+          <li><a href="packages.html" class="nav-link" data-i18n="navPackages">Packages</a></li>
+          
+          <li class="nav-item-dropdown">
+            <a href="services.html" class="nav-link dropdown-toggle" data-i18n="navServices">
+              Services <i class="fa-solid fa-chevron-down drop-arrow"></i>
+            </a>
+            <ul class="dropdown-menu">
+              <li><a href="services.html"><i class="fa-solid fa-concierge-bell"></i> All Services</a></li>
+              <li><a href="visa.html"><i class="fa-solid fa-passport"></i> Visa Assistance</a></li>
+              <li><a href="destinations.html"><i class="fa-solid fa-plane-departure"></i> Custom Tours</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item-dropdown">
+            <a href="umrah.html" class="nav-link dropdown-toggle">
+              Pilgrimage <span class="badge-holy">Holy</span> <i class="fa-solid fa-chevron-down drop-arrow"></i>
+            </a>
+            <ul class="dropdown-menu">
+              <li><a href="umrah.html" data-i18n="navUmrah"><i class="fa-solid fa-kaaba"></i> Umrah Packages</a></li>
+              <li><a href="hajj.html" data-i18n="navHajj"><i class="fa-solid fa-mosque"></i> Hajj Packages</a></li>
+            </ul>
+          </li>
+
+          <li><a href="gallery.html" class="nav-link" data-i18n="navGallery">Gallery</a></li>
+          <li><a href="contact.html" class="nav-link" data-i18n="navContact">Contact</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <button class="btn btn-sm btn-gold btn-header-cta" onclick="openBookingModal('General Inquiry')">
+            <i class="fa-solid fa-paper-plane"></i> <span data-i18n="navBookNow">Book Now</span>
+          </button>
+
+          <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero hero-threed-wrapper" id="home">
+    <div class="threed-canvas-container">
+      <canvas id="threed-hero-canvas"></canvas>
+    </div>
+    <div class="container">
+      <div class="hero-content">
+        <h1 class="hero-title" data-i18n="heroTitle">Discover The World With <span>Hayat Travel Agency</span></h1>
+        <p class="hero-desc" data-i18n="heroSubtitle">Your trusted partner for unforgettable journeys, family vacations, business travel, Umrah and international tours.</p>
+        
+        <div class="hero-btns">
+          <a href="#packages" class="btn btn-gold btn-3d" data-i18n="heroExploreBtn">Explore Packages</a>
+          <button class="btn btn-outline" onclick="openBookingModal('Custom Journey')" data-i18n="heroBookBtn">Book Your Journey</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEDICATED STANDALONE SEARCH & BOOKING SECTION -->
+  <section class="section-padding" id="booking-engine" style="background: var(--bg-card);">
+    <div class="container">
+      <div class="text-center" style="margin-bottom: 2.5rem;">
+        <span class="section-subtitle"><i class="fa-solid fa-compass"></i> QUICK BOOKING ENGINE</span>
+        <h2 class="section-title">Find & Book Your <span>Dream Travel Journey</span></h2>
+        <p class="section-desc">Search tour packages, flights, and luxury hotel stays at guaranteed best rates.</p>
+      </div>
+
+      <div class="search-panel tilt-card-3d">
+        <div class="search-tabs">
+          <button class="search-tab active"><i class="fa-solid fa-suitcase-rolling"></i> Tour Packages</button>
+          <button class="search-tab" onclick="window.location.href='services.html'"><i class="fa-solid fa-plane"></i> Flights</button>
+          <button class="search-tab" onclick="window.location.href='services.html'"><i class="fa-solid fa-hotel"></i> Hotels</button>
+        </div>
+
+        <form class="search-grid" id="hero-search-form">
+          <div class="input-group">
+            <label data-i18n="searchFrom"><i class="fa-solid fa-location-dot"></i> From</label>
+            <select id="search-from" class="form-control">
+              <option value="Lahore">Lahore (LHE)</option>
+              <option value="Islamabad">Islamabad (ISB)</option>
+              <option value="Karachi">Karachi (KHI)</option>
+              <option value="Peshawar">Peshawar (PEW)</option>
+              <option value="Multan">Multan (MUX)</option>
+            </select>
+          </div>
+
+          <div class="input-group">
+            <label data-i18n="searchDestination"><i class="fa-solid fa-map-location-dot"></i> Destination</label>
+            <select id="search-dest" class="form-control">
+              <option value="Dubai">Dubai, UAE</option>
+              <option value="Saudi Arabia">Saudi Arabia (Umrah/Hajj)</option>
+              <option value="Turkey">Turkey</option>
+              <option value="Malaysia">Malaysia</option>
+              <option value="Thailand">Thailand</option>
+              <option value="Maldives">Maldives</option>
+              <option value="Europe">Schengen Europe</option>
+            </select>
+          </div>
+
+          <div class="input-group">
+            <label data-i18n="searchDeparture"><i class="fa-regular fa-calendar"></i> Departure</label>
+            <input type="date" id="search-dep" class="form-control" value="2026-09-01">
+          </div>
+
+          <div class="input-group">
+            <label data-i18n="searchTravelers"><i class="fa-solid fa-users"></i> Travelers</label>
+            <select id="search-travelers" class="form-control">
+              <option value="1">1 Adult</option>
+              <option value="2">2 Adults (Couple)</option>
+              <option value="4">Family (4 Persons)</option>
+              <option value="6">Group (6+ Persons)</option>
+            </select>
+          </div>
+
+          <div class="input-group">
+            <button type="submit" id="hero-search-btn" class="btn btn-gold btn-3d search-submit-btn" data-i18n="searchBtn">
+              <i class="fa-solid fa-magnifying-glass"></i> Search Now
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT SECTION -->
+  <section class="section-padding" id="about" style="background: var(--bg-card);">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-img-box">
+          <img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?q=80&w=800&auto=format&fit=crop" alt="Hayat Travel Agency Experience" class="about-img-main">
+        </div>
+
+        <div>
+          <span class="section-subtitle" data-i18n="aboutSubtitle">ABOUT HAYAT TRAVEL</span>
+          <h2 class="section-title" data-i18n="aboutTitle">Crafting Unforgettable <span>Travel Experiences</span> Since 2016</h2>
+          <p class="section-desc" style="margin-left: 0; margin-right: 0;" data-i18n="aboutDesc">
+            Hayat Travel Agency is Pakistan's premier luxury travel management company. We specialize in bespoke international holiday packages, official visa assistance, executive flight bookings, and spiritually sacred Umrah and Hajj tours.
+          </p>
+
+          <div class="about-stats">
+            <div class="stat-item">
+              <div class="stat-number" data-target="10" data-suffix="+">0</div>
+              <div class="stat-label" data-i18n="aboutYears">10+ Years Experience</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number" data-target="5000" data-suffix="+">0</div>
+              <div class="stat-label" data-i18n="aboutTravelers">5,000+ Happy Travelers</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number" data-target="50" data-suffix="+">0</div>
+              <div class="stat-label" data-i18n="aboutDestinations">50+ Destinations</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number" data-target="24" data-suffix="/7">0</div>
+              <div class="stat-label" data-i18n="aboutSupport">24/7 Customer Support</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DESTINATIONS SECTION -->
+  <section class="section-padding" id="destinations">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-subtitle" data-i18n="destSubtitle">POPULAR DESTINATIONS</span>
+        <h2 class="section-title" data-i18n="destTitle">Explore World's Most <span>Stunning Places</span></h2>
+      </div>
+
+      <div class="destination-grid" id="destinations-container"></div>
+    </div>
+  </section>
+
+  <!-- PACKAGES SECTION -->
+  <section class="section-padding" id="packages" style="background: var(--bg-card);">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-subtitle" data-i18n="pkgSubtitle">EXCLUSIVE TOUR PACKAGES</span>
+        <h2 class="section-title" data-i18n="pkgTitle">Curated Travel <span>Packages For You</span></h2>
+        
+        <div style="max-width: 450px; margin: 0 auto 2rem auto;">
+          <input type="text" id="global-package-search" class="form-control" placeholder="🔍 Search destination (e.g. Dubai, Umrah, Maldives)..." style="padding: 0.85rem 1.25rem; border-radius: var(--radius-full);">
+        </div>
+
+        <div class="filter-tabs">
+          <button class="filter-tab active" data-filter="all" data-i18n="filterAll">All Packages</button>
+          <button class="filter-tab" data-filter="family" data-i18n="filterFamily">Family</button>
+          <button class="filter-tab" data-filter="honeymoon" data-i18n="filterHoneymoon">Honeymoon</button>
+          <button class="filter-tab" data-filter="adventure" data-i18n="filterAdventure">Adventure</button>
+          <button class="filter-tab" data-filter="umrah" data-i18n="filterUmrah">Umrah</button>
+          <button class="filter-tab" data-filter="hajj" data-i18n="filterHajj">Hajj</button>
+          <button class="filter-tab" data-filter="international" data-i18n="filterInternational">International</button>
+        </div>
+      </div>
+
+      <div class="package-grid" id="packages-container"></div>
+    </div>
+  </section>
+
+  <!-- UMRAH & HAJJ SECTION -->
+  <section class="section-padding" id="umrah">
+    <div class="container">
+      <div class="islamic-banner">
+        <div style="max-width: 700px;">
+          <span class="section-subtitle" style="color: var(--gold-primary);" data-i18n="umrahSubtitle">SPIRITUAL JOURNEY</span>
+          <h2 class="section-title" style="color: #ffffff;" data-i18n="umrahTitle">Blessed <span>Umrah & Hajj Packages</span> 2026</h2>
+          <p style="color: rgba(255, 255, 255, 0.85); font-size: 1.1rem; margin-bottom: 2rem;">
+            Experience complete peace of mind with Hayat Travel's official Umrah and Hajj services. Includes VIP 5-Star Haram-facing hotel stays, bullet train transfers, and expert scholar guidance.
+          </p>
+          <button class="btn btn-gold" onclick="openBookingModal('VIP Umrah Inquiry')" data-i18n="requestUmrahBtn">Request Umrah Package</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISA ASSISTANCE SECTION -->
+  <section class="section-padding" id="visa" style="background: var(--bg-card);">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-subtitle" data-i18n="visaSubtitle">EASY VISA SERVICES</span>
+        <h2 class="section-title" data-i18n="visaTitle">Fast & Reliable <span>Visa Assistance</span></h2>
+        <p class="section-desc">Hassle-free document verification and fast e-visa & sticker visa processing for major countries worldwide.</p>
+      </div>
+
+      <div class="services-grid">
+        <div class="service-card has-photo tilt-card-3d">
+          <div class="service-img-box">
+            <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?q=80&w=800&auto=format&fit=crop" alt="Dubai Visa" loading="lazy">
+            <span class="service-badge-3d"><i class="fa-solid fa-bolt"></i> 24-48 Hours</span>
+          </div>
+          <div class="service-card-body">
+            <h3 class="service-title">🇦🇪 UAE / Dubai E-Visa</h3>
+            <p class="service-desc">30 Days & 60 Days Express Tourist Visa. Processing time: 24 to 48 Hours. Minimum documents required.</p>
+            <button class="btn btn-sm btn-gold btn-3d" style="margin-top: 1.25rem;" onclick="openVisaModal('UAE Dubai')">Apply Dubai Visa</button>
+          </div>
+        </div>
+
+        <div class="service-card has-photo tilt-card-3d">
+          <div class="service-img-box">
+            <img src="https://images.unsplash.com/photo-1565552645632-d725f8bfc19a?q=80&w=800&auto=format&fit=crop" alt="Saudi Visa" loading="lazy">
+            <span class="service-badge-3d"><i class="fa-solid fa-kaaba"></i> 1-Year Multiple</span>
+          </div>
+          <div class="service-card-body">
+            <h3 class="service-title">🇸🇦 Saudi Tourist & Umrah Visa</h3>
+            <p class="service-desc">1-Year Multiple Entry Saudi Tourist E-Visa for Pakistani passport holders with valid UK/US/Schengen visa.</p>
+            <button class="btn btn-sm btn-gold btn-3d" style="margin-top: 1.25rem;" onclick="openVisaModal('Saudi Arabia')">Apply Saudi Visa</button>
+          </div>
+        </div>
+
+        <div class="service-card has-photo tilt-card-3d">
+          <div class="service-img-box">
+            <img src="https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?q=80&w=800&auto=format&fit=crop" alt="Turkey Visa" loading="lazy">
+            <span class="service-badge-3d"><i class="fa-solid fa-landmark"></i> Sticker & E-Visa</span>
+          </div>
+          <div class="service-card-body">
+            <h3 class="service-title">🇹🇷 Turkey E-Visa & Sticker</h3>
+            <p class="service-desc">Official Turkish sticker visa processing with appointment slot booking, hotel reservation & bank statement guidance.</p>
+            <button class="btn btn-sm btn-gold btn-3d" style="margin-top: 1.25rem;" onclick="openVisaModal('Turkey')">Apply Turkey Visa</button>
+          </div>
+        </div>
+
+        <div class="service-card has-photo tilt-card-3d">
+          <div class="service-img-box">
+            <img src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?q=80&w=800&auto=format&fit=crop" alt="Schengen UK Visa" loading="lazy">
+            <span class="service-badge-3d"><i class="fa-solid fa-earth-europe"></i> UK & Schengen</span>
+          </div>
+          <div class="service-card-body">
+            <h3 class="service-title">🇪🇺 Schengen & UK Visa</h3>
+            <p class="service-desc">Expert consultation for Schengen (Germany, France, Italy, Spain) & UK visit visas. Cover letter & file preparation.</p>
+            <button class="btn btn-sm btn-gold btn-3d" style="margin-top: 1.25rem;" onclick="openVisaModal('Schengen UK')">Apply Schengen/UK</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPECIAL OFFER COUNTDOWN SECTION -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="special-offer-card">
+        <div>
+          <span class="section-subtitle" style="color: var(--gold-primary);" data-i18n="offerSubtitle">LIMITED TIME OFFER</span>
+          <h2 style="font-size: 2.4rem; font-weight: 800; line-height: 1.2;" data-i18n="offerTitle">Summer Dubai Special <span>Save Up To 25%</span></h2>
+          <p style="color: rgba(255, 255, 255, 0.85); margin-top: 1rem;">Includes 5-Star Hotel Stay, Desert Safari, Marina Cruise & Airport Transfers.</p>
+          
+          <div class="countdown-box">
+            <div class="countdown-item"><div class="countdown-val" id="count-days">14</div><div class="countdown-unit">Days</div></div>
+            <div class="countdown-item"><div class="countdown-val" id="count-hours">08</div><div class="countdown-unit">Hours</div></div>
+            <div class="countdown-item"><div class="countdown-val" id="count-mins">42</div><div class="countdown-unit">Mins</div></div>
+            <div class="countdown-item"><div class="countdown-val" id="count-secs">19</div><div class="countdown-unit">Secs</div></div>
+          </div>
+
+          <button class="btn btn-gold" onclick="openBookingModal('Summer Dubai Special 25% Off')">Claim Special Discount</button>
+        </div>
+        <div style="text-align: center;">
+          <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?q=80&w=600&auto=format&fit=crop" alt="Dubai Offer" style="border-radius: var(--radius-md); box-shadow: var(--shadow-lg);">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS SECTION -->
+  <section class="section-padding" id="reviews" style="background: var(--bg-card);">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-subtitle">TESTIMONIALS</span>
+        <h2 class="section-title">What Our <span>Travelers Say</span></h2>
+      </div>
+
+      <div class="testimonial-card">
+        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=200&auto=format&fit=crop" alt="Customer Review" class="testimonial-avatar">
+        <div style="color: var(--gold-primary); font-size: 1.1rem; margin-bottom: 1rem;">
+          <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+        </div>
+        <p class="testimonial-quote">"Hayat Travel Agency arranged our family Umrah package in Makkah Clock Tower. Everything from bullet train tickets to private GMC transfers was seamless and extremely professional. Highly recommended!"</p>
+        <div class="testimonial-author">Dr. Usman Ahmad</div>
+        <div class="testimonial-city">Lahore, Pakistan</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ SECTION -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-subtitle">NEED HELP?</span>
+        <h2 class="section-title">Frequently Asked <span>Questions</span></h2>
+      </div>
+
+      <div class="faq-container">
+        <div class="faq-item active">
+          <div class="faq-header">
+            <span>How do I book a travel package with Hayat Travel Agency?</span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </div>
+          <div class="faq-body">
+            You can select your desired package on our website and click "Book Now", or call/WhatsApp our travel consultants at +92-300-1234567. We accept online bank transfers, credit cards, and cash payments at our Lahore office.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-header">
+            <span>Do you provide official visa assistance for Dubai, Turkey & Schengen?</span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </div>
+          <div class="faq-body">
+            Yes! We offer complete visa filing services including document verification, appointment scheduling, hotel & flight itineraries, and embassy cover letter preparation.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-header">
+            <span>Can I customize my Umrah or international tour itinerary?</span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </div>
+          <div class="faq-body">
+            Absoltely. We specialize in tailored itineraries allowing you to choose your preferred airlines, 3 to 5-star hotels, room types, and private transport options.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT SECTION -->
+  <section class="section-padding" id="contact" style="background: var(--bg-card);">
+    <div class="container">
+      <div class="about-grid">
+        <div>
+          <span class="section-subtitle">GET IN TOUCH</span>
+          <h2 class="section-title">We Are Here To <span>Plan Your Trip</span></h2>
+          <p class="section-desc" style="margin-left: 0; margin-right: 0;">Visit our head office or send us a message. Our expert consultants are available 24/7.</p>
+
+          <div style="display: flex; flex-direction: column; gap: 1.25rem; margin-top: 2rem;">
+            <div style="display: flex; align-items: center; gap: 1rem;">
+              <div class="service-icon" style="margin-bottom: 0;"><i class="fa-solid fa-location-dot"></i></div>
+              <div><strong>Head Office:</strong> Main Boulevard, Gulberg III, Lahore, Pakistan</div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 1rem;">
+              <div class="service-icon" style="margin-bottom: 0;"><i class="fa-solid fa-phone"></i></div>
+              <div><strong>Phone / WhatsApp:</strong> +92 300 1234567</div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 1rem;">
+              <div class="service-icon" style="margin-bottom: 0;"><i class="fa-solid fa-envelope"></i></div>
+              <div><strong>Email:</strong> info@hayattravel.pk</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="background: var(--bg-main); padding: 2.5rem; border-radius: var(--radius-lg); border: 1px solid var(--border-color);">
+          <form onsubmit="event.preventDefault(); HTA_API.sendContact({name:'Guest', email:'guest@example.com', message:'Inquiry'}).then(()=>showToast('Message sent! We will contact you soon.', 'success'));">
+            <h3 style="margin-bottom: 1.5rem;">Send Us a Message</h3>
+            <div class="input-group" style="margin-bottom: 1rem;">
+              <label>Your Name</label>
+              <input type="text" class="form-control" placeholder="Full Name" required>
+            </div>
+            <div class="input-group" style="margin-bottom: 1rem;">
+              <label>Phone / Email</label>
+              <input type="text" class="form-control" placeholder="Phone or Email" required>
+            </div>
+            <div class="input-group" style="margin-bottom: 1.5rem;">
+              <label>Message</label>
+              <textarea class="form-control" rows="4" placeholder="How can we help you?" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-gold" style="width: 100%;">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <i class="fa-solid fa-compass"></i>
+            <div>HAYAT <span>TRAVEL</span></div>
+          </a>
+          <p data-i18n="footerTagline">Pakistan's most trusted travel agency for luxury international tours, Hajj, Umrah, and visa services.</p>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="destinations.html">Destinations</a></li>
+            <li><a href="packages.html">Packages</a></li>
+            <li><a href="services.html">Services</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Legal & Policies</h4>
+          <ul class="footer-links">
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms & Conditions</a></li>
+            <li><a href="refund-policy.html">Refund Policy</a></li>
+            <li><a href="cancellation-policy.html">Cancellation Policy</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Portals & Admin</h4>
+          <ul class="footer-links">
+            <li><a href="dashboard.html">Customer Dashboard</a></li>
+            <li><a href="admin.html">Admin Dashboard UI</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div data-i18n="rights">© 2026 Hayat Travel Agency. All Rights Reserved.</div>
+        <div class="social-links">
+          <a href="#" class="social-icon"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" class="social-icon"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="social-icon"><i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING WHATSAPP BUTTON -->
+  <a href="#" id="whatsapp-btn" class="whatsapp-float" title="Chat on WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <!-- SCRIPTS -->
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/translations.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/packages.js"></script>
+  <script src="js/booking.js"></script>
+  <script src="js/gallery.js"></script>
+  <script src="js/threed-scene.js"></script>
+</body>
+</html>

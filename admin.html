@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard UI — Hayat Travel Agency</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="stylesheet" href="css/3d-style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+
+  <div class="admin-layout">
+    <!-- ADMIN SIDEBAR -->
+    <aside class="admin-sidebar">
+      <div class="admin-sidebar-header">
+        <i class="fa-solid fa-user-gear"></i>
+        <span>HAYAT ADMIN</span>
+      </div>
+
+      <nav class="admin-menu">
+        <div class="admin-nav-item active" data-target-tab="tab-dashboard">
+          <i class="fa-solid fa-chart-line"></i>
+          <span>Dashboard</span>
+        </div>
+        <div class="admin-nav-item" data-target-tab="tab-bookings">
+          <i class="fa-solid fa-ticket"></i>
+          <span>Bookings</span>
+        </div>
+        <div class="admin-nav-item" data-target-tab="tab-packages">
+          <i class="fa-solid fa-box-archive"></i>
+          <span>Packages</span>
+        </div>
+        <div class="admin-nav-item" data-target-tab="tab-visas">
+          <i class="fa-solid fa-passport"></i>
+          <span>Visa Applications</span>
+        </div>
+        <a href="index.html" class="admin-nav-item" style="margin-top: auto; color: var(--gold-primary);">
+          <i class="fa-solid fa-arrow-left"></i>
+          <span>Exit to Website</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- MAIN ADMIN CONTENT -->
+    <main class="admin-main">
+      <div class="admin-topbar">
+        <div class="admin-topbar-title">
+          <h1>Management Console</h1>
+          <p style="color: var(--text-muted); font-size: 0.9rem;">Overview of Hayat Travel Agency sales and reservations</p>
+        </div>
+
+        <div class="admin-profile-badge">
+          <button id="theme-toggle-btn" class="theme-toggle-btn"><i class="fa-solid fa-moon"></i></button>
+          <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=200&auto=format&fit=crop" class="admin-avatar">
+          <div>
+            <strong style="display: block; font-size: 0.95rem;">Manager Office</strong>
+            <span style="font-size: 0.78rem; color: var(--gold-primary); font-weight: 700;">Super Administrator</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- DASHBOARD TAB CONTENT -->
+      <div class="admin-tab-content" id="tab-dashboard">
+        <!-- STAT CARDS -->
+        <div class="stats-grid">
+          <div class="admin-stat-card tilt-card-3d">
+            <div class="stat-info">
+              <h4>Total Bookings</h4>
+              <div class="val" id="stat-total-bookings">0</div>
+            </div>
+            <div class="stat-icon-wrap"><i class="fa-solid fa-suitcase-rolling"></i></div>
+          </div>
+
+          <div class="admin-stat-card tilt-card-3d">
+            <div class="stat-info">
+              <h4>Pending Action</h4>
+              <div class="val" id="stat-pending-bookings">0</div>
+            </div>
+            <div class="stat-icon-wrap" style="color: #d97706; background: rgba(245, 158, 11, 0.15);"><i class="fa-solid fa-clock"></i></div>
+          </div>
+
+          <div class="admin-stat-card tilt-card-3d">
+            <div class="stat-info">
+              <h4>Confirmed Trips</h4>
+              <div class="val" id="stat-confirmed-bookings">0</div>
+            </div>
+            <div class="stat-icon-wrap" style="color: var(--emerald); background: rgba(16, 185, 129, 0.15);"><i class="fa-solid fa-circle-check"></i></div>
+          </div>
+
+          <div class="admin-stat-card tilt-card-3d">
+            <div class="stat-info">
+              <h4>Visa Requests</h4>
+              <div class="val" id="stat-total-visas">0</div>
+            </div>
+            <div class="stat-icon-wrap" style="color: var(--blue-accent); background: rgba(0, 168, 255, 0.15);"><i class="fa-solid fa-passport"></i></div>
+          </div>
+        </div>
+
+        <!-- RECENT BOOKINGS LIST -->
+        <div class="table-card tilt-card-3d">
+          <div class="table-header">
+            <h3><i class="fa-solid fa-list-check" style="color: var(--gold-primary);"></i> Recent Client Bookings</h3>
+            <button class="btn btn-sm btn-gold btn-3d" onclick="openAddPackageModal()"><i class="fa-solid fa-plus"></i> Add Package</button>
+          </div>
+          <div class="data-table-wrapper">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Booking Ref</th>
+                  <th>Customer</th>
+                  <th>Package Name</th>
+                  <th>Travelers</th>
+                  <th>Departure Date</th>
+                  <th>Status</th>
+                  <th>Change Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="admin-bookings-tbody">
+                <!-- Rendered dynamically by js/admin.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- BOOKINGS TAB -->
+      <div class="admin-tab-content" id="tab-bookings" style="display: none;">
+        <h2 style="margin-bottom: 1.5rem;">All Bookings Manager</h2>
+        <div class="table-card tilt-card-3d">
+          <div class="data-table-wrapper">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Booking Ref</th>
+                  <th>Customer</th>
+                  <th>Package Name</th>
+                  <th>Travelers</th>
+                  <th>Departure Date</th>
+                  <th>Status</th>
+                  <th>Change Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="admin-bookings-tbody-2"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- PACKAGES MANAGEMENT TAB -->
+      <div class="admin-tab-content" id="tab-packages" style="display: none;">
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem;">
+          <h2>Package Inventory</h2>
+          <button class="btn btn-gold btn-3d" onclick="openAddPackageModal()"><i class="fa-solid fa-plus"></i> Create Package</button>
+        </div>
+        <p style="color: var(--text-muted);">Manage tour package prices, hotel assignments, and availability.</p>
+      </div>
+
+      <!-- VISAS TAB -->
+      <div class="admin-tab-content" id="tab-visas" style="display: none;">
+        <h2 style="margin-bottom: 1.5rem;">Submitted Visa Inquiries</h2>
+        <div class="table-card tilt-card-3d">
+          <div class="data-table-wrapper">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Visa Ref</th>
+                  <th>Applicant</th>
+                  <th>Target Country</th>
+                  <th>Travel Date</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="admin-visas-tbody">
+                <!-- Rendered dynamically by js/admin.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/translations.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/packages.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/threed-scene.js"></script>
+</body>
+</html>

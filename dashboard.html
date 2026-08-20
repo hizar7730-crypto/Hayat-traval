@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Dashboard — Hayat Travel Agency</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/3d-style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body style="background: var(--bg-main);">
+
+  <!-- TOP UTILITY BAR -->
+  <div class="top-bar">
+    <div class="container top-bar-container">
+      <div class="top-bar-left">
+        <a href="tel:+923001234567" class="top-item"><i class="fa-solid fa-phone"></i> <span>+92 300 1234567</span></a>
+        <a href="mailto:info@hayattravel.pk" class="top-item"><i class="fa-solid fa-envelope"></i> <span>info@hayattravel.pk</span></a>
+        <span class="top-item top-location"><i class="fa-solid fa-location-dot"></i> <span>Gulberg III, Lahore</span></span>
+      </div>
+      <div class="top-bar-right">
+        <div class="top-select-wrapper">
+          <i class="fa-solid fa-globe"></i>
+          <select id="lang-select" class="select-pill">
+            <option value="en">English</option>
+            <option value="ur">اردو</option>
+          </select>
+        </div>
+        <div class="top-select-wrapper">
+          <i class="fa-solid fa-coins"></i>
+          <select id="currency-select" class="select-pill">
+            <option value="PKR">PKR</option>
+            <option value="USD">USD</option>
+            <option value="AED">AED</option>
+            <option value="SAR">SAR</option>
+          </select>
+        </div>
+        <button id="theme-toggle-btn" class="theme-toggle-btn" title="Toggle Light/Dark Theme">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+        <a href="index.html" class="portal-link"><i class="fa-solid fa-house"></i> <span>Main Site</span></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- STICKY NAVBAR -->
+  <header class="header scrolled">
+    <div class="container">
+      <nav class="navbar">
+        <a href="index.html" class="logo">
+          <div class="logo-badge">
+            <i class="fa-solid fa-compass"></i>
+          </div>
+          <div class="logo-text">
+            HAYAT <span class="logo-gold">TRAVEL</span>
+            <span class="logo-sub">LUXURY & PILGRIMAGE</span>
+          </div>
+        </a>
+
+        <ul class="nav-menu">
+          <li><a href="index.html" class="nav-link" data-i18n="navHome">Home</a></li>
+          <li><a href="packages.html" class="nav-link" data-i18n="navPackages">Packages</a></li>
+          <li><a href="dashboard.html" class="nav-link active">My Portal</a></li>
+          <li><a href="admin.html" class="nav-link">Admin Panel</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <a href="index.html" class="btn btn-sm btn-outline"><i class="fa-solid fa-house"></i> Main Site</a>
+          <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- DASHBOARD CONTAINER -->
+  <div style="padding-top: calc(var(--nav-height) + 2rem); padding-bottom: 4rem;">
+    <div class="container">
+      <div class="tilt-card-3d" style="background: var(--bg-card); padding: 2rem; border-radius: var(--radius-lg); border: 1px solid var(--border-color); margin-bottom: 2rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
+        <div>
+          <span style="color: var(--gold-primary); font-weight: 700; font-size: 0.85rem;">CUSTOMER SELF-SERVICE PORTAL</span>
+          <h1 style="font-size: 2rem; font-weight: 800; margin-top: 0.2rem;">Welcome to Your Portal</h1>
+          <p style="color: var(--text-muted); font-size: 0.95rem;">Track your booking reservations, submitted visa requests, and saved favorite tours.</p>
+        </div>
+        <button class="btn btn-gold btn-3d" onclick="openBookingModal('New Trip Request')"><i class="fa-solid fa-plus"></i> Book New Journey</button>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 2.2fr 1fr; gap: 2rem;">
+        <div>
+          <h2 style="font-size: 1.4rem; font-weight: 800; margin-bottom: 1rem;"><i class="fa-solid fa-ticket" style="color: var(--gold-primary);"></i> My Active Bookings</h2>
+          <div id="user-bookings-list">
+            <!-- Rendered dynamically by js/dashboard.js -->
+          </div>
+        </div>
+
+        <div>
+          <h2 style="font-size: 1.4rem; font-weight: 800; margin-bottom: 1rem;"><i class="fa-solid fa-passport" style="color: var(--gold-primary);"></i> Visa Applications</h2>
+          <div id="user-visas-list" class="tilt-card-3d" style="background: var(--bg-card); border-radius: var(--radius-md); border: 1px solid var(--border-color); padding: 1.25rem; margin-bottom: 2rem;">
+            <!-- Rendered dynamically by js/dashboard.js -->
+          </div>
+
+          <h2 style="font-size: 1.4rem; font-weight: 800; margin-bottom: 1rem;"><i class="fa-solid fa-heart" style="color: var(--rose);"></i> Saved Favorites</h2>
+          <div id="user-favorites-list">
+            <!-- Rendered dynamically by js/dashboard.js -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container"><div class="footer-bottom" style="border-top: none; padding-top: 0;">© 2026 Hayat Travel Agency. All Rights Reserved.</div></div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/translations.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/booking.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/threed-scene.js"></script>
+</body>
+</html>
